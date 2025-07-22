@@ -56,14 +56,17 @@ def covert_schemaname(attributeName):
    s= attributeName
 
    if s.startswith('eduPerson'):
-      return ("eduperson" + replace_capitals(s[9:]).replace("_i_d", "_id").replace("_d_n", "_dn"))
+      return ("eduperson" + fixName(replace_capitals(s[9:])))
    elif s.startswith('voPerson'):
-      return ("voperson" + replace_capitals(s[7:]).replace("_i_d", "_id").replace("_d_n", "_dn"))
+      return ("voperson" + fixName(replace_capitals(s[7:])))
    elif s.startswith('Schac'):
-      return ("schac" + replace_capitals(s[5:]).replace("_i_d", "_id").replace("_d_n", "_dn"))
+      return ("schac" + fixName(replace_capitals(s[5:])))
    else:
-      return (replace_capitals(s).replace("_u_r_i", "_uri").replace("_s_m_i_m_e", "_smime"))
-   
+      return (fixName(replace_capitals(s)))
+
+def fixName(name):
+   return name.replace("_i_d", "_id").replace("_d_n", "_dn").replace("_u_r_i", "_uri").replace("_s_m_i_m_e", "_smime")
+
 def main(argv):
    schemaFile = "eduPerson_202208_v4_4_0.json"
 
