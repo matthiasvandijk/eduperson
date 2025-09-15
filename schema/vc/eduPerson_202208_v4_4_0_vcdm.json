@@ -1,5 +1,5 @@
 {
-    "$id":"https://refeds.org/schemas/vc/eduPerson_202208_v4_4_0.json",
+    "$id":"https://refeds.org/schemas/vc/eduPerson_202208_v4_4_0_vcdm.json",
     "$schema":"https://json-schema.org/draft/2020-12/schema",
     "$comment":"This schema implements the eduPerson schema version 4.4.0 (2022-08) - https://wiki.refeds.org/display/STAN/eduPerson+%28202208%29+v4.4.0. This schema is maintained by REFEDs (https://refeds.org). The mission of REFEDS (the Research and Education FEDerations group) is to be the voice that articulates the mutual needs of research and education identity federations worldwide.",
     "title":"eduPersonCredential",

@@ -68,21 +68,9 @@ def fixName(name):
    return name.replace("_i_d", "_id").replace("_d_n", "_dn").replace("_u_r_i", "_uri").replace("_s_m_i_m_e", "_smime")
 
 def main(argv):
-   schemaFile = "eduPerson_202208_v4_4_0.json"
-
-   schema = { 
-      "$id": "https://refeds.org/schemas/vc/eduPerson_202208_v4_4_0.json",
-      "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "$comment": "This schema implements the eduPerson schema version 4.4.0 (2022-08) - https://wiki.refeds.org/display/STAN/eduPerson+%28202208%29+v4.4.0. This schema is maintained by REFEDs (https://refeds.org). The mission of REFEDS (the Research and Education FEDerations group) is to be the voice that articulates the mutual needs of research and education identity federations worldwide.",
-      "title": "eduPersonCredential",
-      "description": "Schema for verifiable credential claims describing a user in the context of eduPerson",
-      "type": "object",
-      "properties": {
-         "credentialSubject": {
-            "type": "object",
-            "properties": {}
-         }
-      }
+   schemaFile = {
+      "vcdm2.0": "eduPerson_202208_v4_4_0_vcdm.json",
+      "sdjwt": "eduPerson_202208_v4_4_0_sdjwt.json"
    }
 
    # Generate object properties based on SCIM schema proposal from marcvs (https://github.com/marcvs) 
@@ -136,9 +124,30 @@ def main(argv):
                "pattern": "^(\\([0-9]{3}\\))?[0-9]{3}-[0-9]{4}$"
                }
 
-   schema["properties"]["credentialSubject"]["properties"] = object_props
+   for type,filename in schemaFile.items():
 
-   write_file(schema, schemaFile, mkpath=False, overwrite=True, type='json')
+      schema = { 
+         "$id": "https://refeds.org/schemas/vc/" + filename,
+         "$schema": "https://json-schema.org/draft/2020-12/schema",
+         "$comment": "This schema implements the eduPerson schema version 4.4.0 (2022-08) - https://wiki.refeds.org/display/STAN/eduPerson+%28202208%29+v4.4.0. This schema is maintained by REFEDs (https://refeds.org). The mission of REFEDS (the Research and Education FEDerations group) is to be the voice that articulates the mutual needs of research and education identity federations worldwide.",
+         "title": "eduPersonCredential",
+         "description": "Schema for verifiable credential claims describing a user in the context of eduPerson",
+         "type": "object",
+         "properties": {
+            "credentialSubject": {
+               "type": "object",
+               "properties": {}
+            }
+         }
+      }
+
+      match type:
+        case "vcdm2.0":
+            schema["properties"]["credentialSubject"]["properties"] = object_props
+        case "sdjwt":
+            schema["properties"] = object_props
+
+      write_file(schema, filename, mkpath=False, overwrite=True, type='json')
 
 if __name__ == "__main__":
    main(sys.argv[1:])
